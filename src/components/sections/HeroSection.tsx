@@ -13,7 +13,7 @@ const WoodScene = dynamic(
     ssr: false,
     loading: () => (
       <div className="w-full h-full flex items-center justify-center">
-        <div className="w-8 h-8 rounded-full border-2 border-amber-500/20 border-t-amber-500 animate-spin" />
+        <div className="w-8 h-8 rounded-full border-2 border-primary/20 border-t-amber-500 animate-spin" />
       </div>
     ),
   }
@@ -23,7 +23,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-[#050505]"
+      className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-background"
     >
       {/* Base Grid */}
       <div className="absolute inset-0 bg-grid opacity-50 pointer-events-none" />
@@ -39,10 +39,9 @@ export function HeroSection() {
         }}
       />
 
-      {/* Top gradient fade */}
-      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#050505] to-transparent pointer-events-none" />
-      {/* Bottom gradient fade */}
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#050505] to-transparent pointer-events-none" />
+      {/* Gradient fades to hide grid edges cleanly */}
+      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent pointer-events-none" />
 
       {/* ── Two-column layout ── */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-12 pt-20 pb-16">
@@ -56,9 +55,9 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-500/20 bg-amber-500/5 text-amber-400 text-xs tracking-widest uppercase mb-8 self-start"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs tracking-widest uppercase mb-8 self-start"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
               Ébénisterie Artisanale — B2B
             </motion.div>
 
@@ -69,7 +68,7 @@ export function HeroSection() {
               transition={{ duration: 0.8, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
               className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight leading-none mb-6 text-left"
             >
-              <span className="block text-white">Le bois</span>
+              <span className="block text-foreground">Le bois</span>
               <span
                 className="block"
                 style={{
@@ -89,7 +88,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.4 }}
-              className="text-base sm:text-lg text-zinc-400 max-w-md leading-relaxed mb-10 text-left"
+              className="text-base sm:text-lg text-muted-foreground max-w-md leading-relaxed mb-10 text-left"
             >
               Des créations en bois faites main, pensées pour les entreprises qui
               refusent l&apos;ordinaire. Aménagement, cadeaux d&apos;affaires,
@@ -117,7 +116,7 @@ export function HeroSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.8 }}
-              className="mt-14 flex items-center gap-8 border-t border-white/5 pt-8"
+              className="mt-14 flex items-center gap-8 border-t border-border-subtle pt-8"
             >
               {[
                 { value: "12+", label: "Années d'expérience" },
@@ -125,7 +124,7 @@ export function HeroSection() {
                 { value: "100%", label: "Fait main" },
               ].map((stat, i) => (
                 <div key={stat.label} className="flex flex-col items-start">
-                  <div className="text-2xl font-bold text-amber-400">{stat.value}</div>
+                  <div className="text-2xl font-bold text-primary">{stat.value}</div>
                   <div className="text-xs text-zinc-600 mt-0.5 leading-tight">{stat.label}</div>
                 </div>
               ))}

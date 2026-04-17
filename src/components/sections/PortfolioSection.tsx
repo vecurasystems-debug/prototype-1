@@ -36,7 +36,7 @@ function PortfolioModal({
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 30, scale: 0.97 }}
         transition={{ duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
-        className="fixed inset-x-4 top-[3%] bottom-[3%] z-[101] max-w-4xl mx-auto rounded-2xl border border-white/8 bg-[#0d0d0d] overflow-hidden flex flex-col"
+        className="fixed inset-x-4 top-[3%] bottom-[3%] z-[101] max-w-4xl mx-auto rounded-2xl border border-border-subtle bg-background overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Hero image */}
@@ -48,12 +48,12 @@ function PortfolioModal({
             className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0d0d0d]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background" />
 
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 border border-white/10 backdrop-blur-sm flex items-center justify-center text-zinc-400 hover:text-white hover:border-white/20 transition-all"
+            className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 border border-border-subtle backdrop-blur-sm flex items-center justify-center text-zinc-400 hover:text-white hover:border-white/20 transition-all"
             aria-label="Fermer"
           >
             <X size={16} />
@@ -64,7 +64,7 @@ function PortfolioModal({
             <span className="px-2.5 py-1 text-xs rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400">
               {item.category}
             </span>
-            <span className="px-2.5 py-1 text-xs rounded-full border border-white/10 bg-black/40 text-zinc-300 backdrop-blur-sm">
+            <span className="px-2.5 py-1 text-xs rounded-full border border-border-subtle bg-black/40 text-zinc-200 backdrop-blur-sm">
               {item.material}
             </span>
           </div>
@@ -74,24 +74,24 @@ function PortfolioModal({
         <div className="overflow-y-auto flex-1 p-6 sm:p-8">
           {/* Header */}
           <div className="mb-6">
-            <p className="text-xs text-zinc-600 uppercase tracking-widest mb-2">
+            <p className="text-xs text-muted-foreground uppercase tracking-widest mb-2">
               {item.client}
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight mb-4">
               {item.title}
             </h2>
 
             {/* Key metrics row */}
-            <div className="flex flex-wrap items-center gap-5 py-4 border-y border-white/5">
+            <div className="flex flex-wrap items-center gap-5 py-4 border-y border-border-subtle">
               {[
                 { icon: Calendar, label: "Année", value: item.year },
                 { icon: Clock, label: "Délai", value: item.duration },
                 { icon: Layers3, label: "Essence", value: item.material },
               ].map(({ icon: Icon, label, value }) => (
                 <div key={label} className="flex items-center gap-2">
-                  <Icon size={14} className="text-amber-500 shrink-0" />
-                  <span className="text-xs text-zinc-500">{label} —</span>
-                  <span className="text-xs text-zinc-300 font-medium">{value}</span>
+                  <Icon size={14} className="text-primary shrink-0" />
+                  <span className="text-xs text-muted-foreground">{label} —</span>
+                  <span className="text-xs text-foreground font-medium">{value}</span>
                 </div>
               ))}
             </div>
@@ -101,30 +101,30 @@ function PortfolioModal({
             {/* Left — description + specs */}
             <div className="lg:col-span-3 flex flex-col gap-8">
               <div>
-                <h3 className="text-sm font-semibold text-white mb-3 uppercase tracking-wider">
+                <h3 className="text-sm font-semibold text-foreground mb-3 uppercase tracking-wider">
                   Le projet
                 </h3>
-                <p className="text-sm text-zinc-400 leading-relaxed">
+                <p className="text-sm text-muted-foreground leading-relaxed">
                   {item.longDescription}
                 </p>
               </div>
 
               {/* Specs table */}
               <div>
-                <h3 className="text-sm font-semibold text-white mb-3 uppercase tracking-wider">
+                <h3 className="text-sm font-semibold text-foreground mb-3 uppercase tracking-wider">
                   Fiche technique
                 </h3>
-                <div className="rounded-xl border border-white/6 overflow-hidden">
+                <div className="rounded-xl border border-border-subtle overflow-hidden">
                   {item.specs.map((spec, i) => (
                     <div
                       key={spec.label}
                       className={cn(
                         "flex items-center justify-between px-4 py-2.5 text-sm",
-                        i % 2 === 0 ? "bg-white/2" : "bg-transparent"
+                        i % 2 === 0 ? "bg-muted/50" : "bg-transparent"
                       )}
                     >
-                      <span className="text-zinc-500">{spec.label}</span>
-                      <span className="text-zinc-200 font-medium text-right">
+                      <span className="text-muted-foreground">{spec.label}</span>
+                      <span className="text-foreground font-medium text-right">
                         {spec.value}
                       </span>
                     </div>
@@ -135,7 +135,7 @@ function PortfolioModal({
 
             {/* Right — Workflow process */}
             <div className="lg:col-span-2">
-              <h3 className="text-sm font-semibold text-white mb-5 uppercase tracking-wider">
+              <h3 className="text-sm font-semibold text-foreground mb-5 uppercase tracking-wider">
                 Le Processus
               </h3>
               <WorkflowInfographic steps={item.process} />
@@ -143,11 +143,11 @@ function PortfolioModal({
           </div>
 
           {/* CTA */}
-          <div className="mt-8 pt-6 border-t border-white/5">
+          <div className="mt-8 pt-6 border-t border-border-subtle">
             <a
               href="#contact"
               onClick={onClose}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-amber-600 text-black text-sm font-semibold hover:bg-amber-500 transition-colors glow-amber-sm"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-amber-500 transition-colors glow-amber-sm"
             >
               Demander un projet similaire
               <ArrowRight size={15} />
@@ -178,7 +178,7 @@ function PortfolioCard({
         layoutId={`portfolio-card-${item.id}`}
         onClick={onClick}
         className={cn(
-          "portfolio-card group relative overflow-hidden rounded-xl border border-white/6 bg-[#0e0e0e] cursor-pointer",
+          "portfolio-card group relative overflow-hidden rounded-xl border border-border-subtle bg-surface cursor-pointer",
           item.tall ? "h-full min-h-[480px]" : "h-64 sm:h-72"
         )}
       >
@@ -210,7 +210,7 @@ function PortfolioCard({
             <span className="px-2 py-0.5 text-xs rounded-full border border-amber-500/25 bg-amber-500/10 text-amber-400 tracking-wide">
               {item.category}
             </span>
-            <span className="px-2 py-0.5 text-xs rounded-full border border-white/10 bg-white/5 text-zinc-400 tracking-wide">
+            <span className="px-2 py-0.5 text-xs rounded-full border border-border-subtle bg-white/5 text-zinc-400 tracking-wide">
               {item.material}
             </span>
           </div>
@@ -231,20 +231,20 @@ export function PortfolioSection() {
 
   return (
     <>
-      <section id="portfolio" className="py-24 sm:py-32 bg-[#050505]">
+      <section id="portfolio" className="py-24 sm:py-32 bg-background">
         <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <div className="mb-14">
             <AnimatedSection direction="up">
-              <SectionLabel className="mb-4">Réalisations</SectionLabel>
+              <SectionLabel className="mb-4">Portfolio</SectionLabel>
             </AnimatedSection>
             <AnimatedSection direction="up" delay={0.1}>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight mt-4 mb-4">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight mt-4 mb-4">
                 Chaque projet,{" "}
                 <span className="text-amber-400">une signature.</span>
               </h2>
             </AnimatedSection>
             <AnimatedSection direction="up" delay={0.2}>
-              <p className="text-zinc-400 text-base sm:text-lg max-w-xl leading-relaxed">
+              <p className="text-muted-foreground text-base sm:text-lg max-w-xl leading-relaxed">
                 De la conception à la livraison, chaque création est pensée
                 pour sublimer votre espace et affirmer votre identité de marque.
               </p>

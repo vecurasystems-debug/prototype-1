@@ -13,12 +13,12 @@ export function SectionLabel({ children, className }: SectionLabelProps) {
     <div
       className={cn(
         "inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium tracking-widest uppercase",
-        "border border-[rgba(217,119,6,0.25)] bg-[rgba(217,119,6,0.06)] text-amber-500",
+        "border border-[rgba(217,119,6,0.25)] bg-[rgba(217,119,6,0.06)] text-primary",
         className
       )}
     >
       <motion.span
-        className="w-1.5 h-1.5 rounded-full bg-amber-500"
+        className="w-1.5 h-1.5 rounded-full bg-primary"
         animate={{ opacity: [0.4, 1, 0.4] }}
         transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
       />

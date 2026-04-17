@@ -32,12 +32,12 @@ export function WorkflowInfographic({ steps }: WorkflowInfographicProps) {
                   initial={{ scale: 0, opacity: 0 }}
                   animate={isInView ? { scale: 1, opacity: 1 } : {}}
                   transition={{ duration: 0.4, delay, ease: "backOut" }}
-                  className="relative w-10 h-10 rounded-full border border-amber-500/30 bg-amber-500/8 flex items-center justify-center shrink-0 z-10"
+                  className="relative w-10 h-10 rounded-full border border-primary/30 bg-primary/8 flex items-center justify-center shrink-0 z-10"
                 >
-                  <Icon size={16} className="text-amber-400" />
+                  <Icon size={16} className="text-primary" />
                   {/* Pulse ring */}
                   <motion.div
-                    className="absolute inset-0 rounded-full border border-amber-500/20"
+                    className="absolute inset-0 rounded-full border border-primary/20"
                     animate={isInView ? { scale: [1, 1.5, 1], opacity: [0.6, 0, 0.6] } : {}}
                     transition={{ duration: 2, delay: delay + 0.5, repeat: Infinity }}
                   />
@@ -68,12 +68,12 @@ export function WorkflowInfographic({ steps }: WorkflowInfographicProps) {
                     Étape {step.step}
                   </span>
                   <span className="h-px flex-1 bg-white/4" />
-                  <span className="text-xs text-amber-500/60 font-medium shrink-0">
+                  <span className="text-xs text-primary/60 font-medium shrink-0">
                     {step.duration}
                   </span>
                 </div>
-                <h4 className="text-sm font-semibold text-white mb-1.5">{step.title}</h4>
-                <p className="text-sm text-zinc-400 leading-relaxed">{step.description}</p>
+                <h4 className="text-sm font-semibold text-foreground mb-1.5">{step.title}</h4>
+                <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
               </motion.div>
             </div>
           );

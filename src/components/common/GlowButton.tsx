@@ -38,7 +38,7 @@ export function GlowButton({
     ),
     ghost: cn(
       "bg-transparent text-zinc-300 font-medium",
-      "border border-white/10",
+      "border border-border-subtle",
       "hover:border-amber-500/40 hover:text-amber-400 hover:bg-amber-500/5"
     ),
   };

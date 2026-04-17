@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "@/components/common/ThemeToggle";
 
 const navLinks = [
   { label: "Réalisations", href: "#portfolio" },
@@ -32,11 +33,11 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <a href="#hero" className="flex items-center gap-2 group">
-            <span className="text-lg font-bold tracking-wider text-white uppercase">
+            <span className="text-lg font-bold tracking-wider text-foreground uppercase">
               Atelier
             </span>
-            <span className="text-amber-500 text-xl font-light">·</span>
-            <span className="text-lg font-bold tracking-wider text-white uppercase">
+            <span className="text-primary text-xl font-light">·</span>
+            <span className="text-lg font-bold tracking-wider text-foreground uppercase">
               Moreau
             </span>
           </a>
@@ -47,36 +48,37 @@ export function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className="text-sm text-zinc-400 hover:text-amber-400 transition-colors duration-300 tracking-wide"
+                className="text-sm text-muted-foreground hover:text-primary transition-colors duration-300 tracking-wide"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          {/* CTA Button */}
-          <div className="hidden md:flex items-center">
+          <div className="hidden md:flex items-center gap-4">
+            <ThemeToggle />
             <a
               href="#contact"
               className={cn(
                 "px-5 py-2 text-sm font-medium rounded-md",
-                "border border-amber-500/30 text-amber-400",
-                "hover:bg-amber-500/10 hover:border-amber-400/50",
-                "transition-all duration-300"
+                "bg-primary text-primary-foreground hover:bg-primary/90",
+                "transition-all duration-300 shadow-sm hover:shadow-md"
               )}
             >
               Demander un devis
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden text-zinc-400 hover:text-white transition-colors"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Menu"
-          >
+          <div className="md:hidden flex items-center gap-3">
+            <ThemeToggle />
+            <button
+              className="text-muted-foreground hover:text-foreground transition-colors"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label="Menu"
+            >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
+          </div>
         </div>
       </div>
 
@@ -88,14 +90,14 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden glass-nav border-t border-white/5"
+            className="md:hidden glass-nav border-t border-border-subtle"
           >
             <div className="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-4">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-sm text-zinc-300 hover:text-amber-400 transition-colors py-2"
+                  className="text-sm text-muted-foreground hover:text-primary transition-colors py-2"
                   onClick={() => setMobileOpen(false)}
                 >
                   {link.label}
@@ -103,7 +105,7 @@ export function Navbar() {
               ))}
               <a
                 href="#contact"
-                className="text-sm font-medium text-amber-400 border border-amber-500/30 rounded-md px-4 py-2 text-center hover:bg-amber-500/10 transition-all"
+                className="text-sm font-medium bg-primary text-primary-foreground shadow-sm rounded-md px-4 py-2 text-center hover:bg-primary/90 transition-all"
                 onClick={() => setMobileOpen(false)}
               >
                 Demander un devis

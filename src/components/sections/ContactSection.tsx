@@ -38,7 +38,7 @@ function UnderlineInput({
 } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-xs text-zinc-500 tracking-widest uppercase">
+      <label htmlFor={id} className="text-xs text-muted-foreground/70 tracking-widest uppercase">
         {label}
       </label>
       <input
@@ -81,7 +81,7 @@ function UnderlineTextarea({
 } & React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-xs text-zinc-500 tracking-widest uppercase">
+      <label htmlFor={id} className="text-xs text-muted-foreground/70 tracking-widest uppercase">
         {label}
       </label>
       <textarea
@@ -147,7 +147,7 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 sm:py-32 bg-[#050505] relative">
+    <section id="contact" className="py-24 sm:py-32 bg-background relative">
       {/* Subtle grid */}
       <div className="absolute inset-0 bg-grid opacity-40" />
 
@@ -158,13 +158,13 @@ export function ContactSection() {
             <SectionLabel className="mb-4">Contact</SectionLabel>
           </AnimatedSection>
           <AnimatedSection direction="up" delay={0.1}>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight mt-4 mb-4">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight mt-4 mb-4">
               Parlons de votre{" "}
-              <span className="text-amber-400">prochain projet.</span>
+              <span className="text-primary">prochain projet.</span>
             </h2>
           </AnimatedSection>
           <AnimatedSection direction="up" delay={0.2}>
-            <p className="text-zinc-400 text-base sm:text-lg max-w-xl leading-relaxed">
+            <p className="text-muted-foreground text-base sm:text-lg max-w-xl leading-relaxed">
               Décrivez-nous votre vision et nous vous répondrons sous 48h avec
               une première approche personnalisée.
             </p>
@@ -183,13 +183,13 @@ export function ContactSection() {
                     animate={{ opacity: 1, scale: 1 }}
                     className="flex flex-col items-center justify-center text-center py-16 gap-5"
                   >
-                    <div className="w-16 h-16 rounded-full border border-amber-500/30 bg-amber-500/10 flex items-center justify-center">
-                      <CheckCircle2 size={28} className="text-amber-400" />
+                    <div className="w-16 h-16 rounded-full border border-primary/30 bg-primary/10 flex items-center justify-center">
+                      <CheckCircle2 size={28} className="text-primary" />
                     </div>
-                    <h3 className="text-xl font-semibold text-white">
+                    <h3 className="text-xl font-semibold text-foreground">
                       Message envoyé !
                     </h3>
-                    <p className="text-zinc-400 text-sm max-w-xs leading-relaxed">
+                    <p className="text-muted-foreground text-sm max-w-xs leading-relaxed">
                       Merci pour votre intérêt. Nous vous recontacterons dans les
                       48 heures avec une proposition adaptée.
                     </p>
@@ -252,8 +252,8 @@ export function ContactSection() {
                         "relative flex items-center justify-center gap-2.5",
                         "w-full sm:w-auto sm:self-start",
                         "px-8 py-3.5 rounded-lg text-sm font-semibold",
-                        "bg-amber-600 text-black border border-amber-500/50",
-                        "hover:bg-amber-500 transition-all duration-300",
+                        "bg-amber-600 text-black border border-primary/50",
+                        "hover:bg-primary transition-all duration-300",
                         "disabled:opacity-60 disabled:cursor-not-allowed",
                         "glow-amber-sm"
                       )}
@@ -286,20 +286,20 @@ export function ContactSection() {
                 {infoItems.map(({ icon: Icon, label, value }) => (
                   <div key={label} className="flex items-start gap-4">
                     <div className="w-9 h-9 rounded-lg border border-white/8 bg-[#111] flex items-center justify-center shrink-0">
-                      <Icon size={16} className="text-amber-500" />
+                      <Icon size={16} className="text-primary" />
                     </div>
                     <div>
                       <div className="text-xs text-zinc-600 uppercase tracking-widest mb-0.5">
                         {label}
                       </div>
-                      <div className="text-sm text-zinc-300">{value}</div>
+                      <div className="text-sm text-muted-foreground">{value}</div>
                     </div>
                   </div>
                 ))}
 
                 {/* Note */}
-                <div className="mt-4 p-4 rounded-lg border border-white/5 bg-[#0e0e0e]">
-                  <p className="text-xs text-zinc-500 leading-relaxed">
+                <div className="mt-4 p-4 rounded-lg border border-border-subtle bg-surface">
+                  <p className="text-xs text-muted-foreground/70 leading-relaxed">
                     Chaque projet est unique. Nous proposons systématiquement une
                     visite en atelier ou une consultation vidéo avant tout devis
                     pour comprendre parfaitement votre besoin.

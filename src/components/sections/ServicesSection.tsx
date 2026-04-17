@@ -63,7 +63,7 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="py-24 sm:py-32 bg-[#060606] relative overflow-hidden"
+      className="py-24 sm:py-32 bg-background relative overflow-hidden"
     >
       {/* Subtle background */}
       <div
@@ -81,13 +81,13 @@ export function ServicesSection() {
             <SectionLabel className="mb-4">Services</SectionLabel>
           </AnimatedSection>
           <AnimatedSection direction="up" delay={0.1}>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight mt-4 mb-4">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight mt-4 mb-4">
               Des prestations taillées{" "}
-              <span className="text-amber-400">pour les entreprises.</span>
+              <span className="text-primary">pour les entreprises.</span>
             </h2>
           </AnimatedSection>
           <AnimatedSection direction="up" delay={0.2}>
-            <p className="text-zinc-400 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+            <p className="text-muted-foreground text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
               Que vous souhaitiez aménager un espace, offrir une expérience ou
               affirmer votre marque, nous avons la solution artisanale.
             </p>
@@ -105,14 +105,14 @@ export function ServicesSection() {
                     "group relative flex flex-col h-full rounded-xl border p-7",
                     "transition-all duration-500",
                     service.featured
-                      ? "border-amber-500/25 bg-gradient-to-b from-amber-500/5 to-transparent"
-                      : "border-white/6 bg-[#0e0e0e] hover:border-amber-500/20",
+                      ? "border-primary/25 bg-gradient-to-b from-amber-500/5 to-transparent"
+                      : "border-border-subtle bg-surface hover:border-primary/20",
                     "hover:shadow-[0_8px_40px_rgba(217,119,6,0.08)]"
                   )}
                 >
                   {/* Featured badge */}
                   {service.featured && (
-                    <div className="absolute top-4 right-4 px-2 py-0.5 text-xs rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400">
+                    <div className="absolute top-4 right-4 px-2 py-0.5 text-xs rounded-full border border-primary/30 bg-primary/10 text-primary">
                       Populaire
                     </div>
                   )}
@@ -123,8 +123,8 @@ export function ServicesSection() {
                       "w-11 h-11 rounded-lg flex items-center justify-center mb-6",
                       "border transition-colors duration-300",
                       service.featured
-                        ? "border-amber-500/30 bg-amber-500/10 text-amber-400"
-                        : "border-white/8 bg-white/4 text-zinc-400 group-hover:border-amber-500/25 group-hover:bg-amber-500/8 group-hover:text-amber-400"
+                        ? "border-primary/30 bg-primary/10 text-primary"
+                        : "border-white/8 bg-white/4 text-muted-foreground group-hover:border-primary/25 group-hover:bg-primary/8 group-hover:text-primary"
                     )}
                   >
                     <Icon size={20} />
@@ -136,15 +136,15 @@ export function ServicesSection() {
                   </span>
 
                   {/* Title */}
-                  <h3 className="text-lg font-semibold text-white mb-1">
+                  <h3 className="text-lg font-semibold text-foreground mb-1">
                     {service.title}
                   </h3>
-                  <p className="text-xs text-amber-500/70 mb-4 font-medium">
+                  <p className="text-xs text-primary/70 mb-4 font-medium">
                     {service.subtitle}
                   </p>
 
                   {/* Description */}
-                  <p className="text-sm text-zinc-400 leading-relaxed mb-6">
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">
                     {service.description}
                   </p>
 
@@ -153,11 +153,11 @@ export function ServicesSection() {
                     {service.features.map((feature) => (
                       <li
                         key={feature}
-                        className="flex items-start gap-2.5 text-sm text-zinc-400"
+                        className="flex items-start gap-2.5 text-sm text-muted-foreground"
                       >
                         <Check
                           size={13}
-                          className="text-amber-500 mt-0.5 shrink-0"
+                          className="text-primary mt-0.5 shrink-0"
                         />
                         {feature}
                       </li>
@@ -171,8 +171,8 @@ export function ServicesSection() {
                       "mt-8 flex items-center gap-1.5 text-sm font-medium",
                       "transition-colors duration-300 group/link",
                       service.featured
-                        ? "text-amber-400"
-                        : "text-zinc-500 hover:text-amber-400"
+                        ? "text-primary"
+                        : "text-muted-foreground/70 hover:text-primary"
                     )}
                   >
                     Demander un devis

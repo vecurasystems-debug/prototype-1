@@ -1,138 +1,147 @@
-# Atelier Moreau — Site Vitrine B2B
-
 <div align="center">
 
-![Next.js](https://img.shields.io/badge/Next.js-16.x-black?style=for-the-badge&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.x-06B6D4?style=for-the-badge&logo=tailwindcss)
-![Three.js](https://img.shields.io/badge/Three.js-R3F-black?style=for-the-badge&logo=threedotjs)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-11.x-EA4C89?style=for-the-badge)
+# 🪵 Atelier Moreau
 
-**Un prototype de site vitrine premium pour artisan ébéniste B2B, construit avec les meilleures pratiques du web moderne.**
+**Réinventer la vitrine B2B de l'artisanat du bois avec les standards de l'industrie Tech**
+
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
+[![Three.js](https://img.shields.io/badge/Three.js-R3F-black?style=for-the-badge&logo=threedotjs)](https://threejs.org/)
+[![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-blue?style=for-the-badge&logo=framer)](https://www.framer.com/motion/)
+[![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-Components-black?style=for-the-badge)](https://ui.shadcn.com/)
 
 </div>
 
 ---
 
-## 🪵 Vision
+## 🎯 La Vision : Impact Commercial & Technique
 
-Ce projet est un prototype haute-fidélité pour **Atelier Moreau**, artisan ébéniste basé en Normandie, spécialisé dans les créations bois sur mesure pour les entreprises. L'objectif était de marier l'esthétique ultra-propre et technique de sites comme [Resend.com](https://resend.com) avec l'authenticité et la chaleur de l'artisanat du bois.
+Traditionnellement, les artisans du bois (ébénistes, menuisiers, charpentiers décoratifs) subissent des vitrines numériques vieillissantes ou dépendantes de plateformes tierces peu adaptées au B2B. **Atelier Moreau** démontre le retour sur investissement généré lorsque l'artisanat d'exception rencontre l'exigence du design « Developer-First » (à la croisée de Vercel, Linear ou Resend).
 
-Le résultat : un site **sombre, élégant et immersif**, doté d'une expérience 3D interactive, d'animations fluides au scroll, et d'un système de portfolio avec modales détaillées.
+### 💼 Impact Commercial (Business Value)
 
----
+- **Positionnement Hyper-Premium :** Un design sombre et chaleureux qui justifie instantanément un pricing artisanal. L'expérience inspire la confiance des décideurs entreprise.
+- **Conversion B2B facilitée :** Parcours single-page fluide — portfolio, offres et formulaire de contact sans navigation fragmentée.
+- **Rétention Visuelle & Engagement :** Visualisation 3D de la dalle (rotation à la souris), grille lumineuse au survol, modales « Deep-Dive » et infographie de processus animée augmentent le temps passé sur la plateforme.
 
-## ✨ Fonctionnalités clés
+### ⚙️ Impact Technique (Engineering Value)
 
-| Fonctionnalité | Détail |
-|---|---|
-| 🌐 **Hero 3D interactif** | Scène Three.js avec une dalle en bois vernie, parallax souris, orbes ambrés flottants |
-| 🎨 **Grille interactive** | Effet de lumière sur les carreaux au passage de la souris (masque radial CSS) |
-| 📁 **Portfolio Bento Grid** | Grille asymétrique 12 colonnes avec modales "deep-dive" |
-| 📋 **Modales immersives** | Image héro, fiche technique, description longue + infographie du processus animée |
-| 🔄 **Workflow infographique** | 4 étapes animées avec lignes de connexion se traçant au scroll |
-| 📬 **Formulaire de contact** | `react-hook-form` + `zod`, inputs underline style, état loading + succès animé |
-| 📱 **Responsive** | Mobile-first, breakpoints `sm` / `lg` soigneusement calibrés |
-| ⚡ **Performances** | SSG statique, lazy loading 3D, Dynamic Import SSR-safe, DPR adaptatif |
+- **Fluidité 60 FPS :** Grâce à `Framer Motion`, au lazy-loading WebGL et à l'exploitation des composants serveur/client propres à Next.js 16.
+- **Résilience Front-End :** Données portfolio typées en TypeScript (`src/data/portfolio.ts`), formulaire validé par `zod` + `react-hook-form`, sans dépendance backend pour ce prototype.
+- **Theming Sémantique Poussé :** Basculement dynamique entre un *Light Mode Atelier* (papier bois chaud) et un *Dark Mode Nuit d'Atelier* sans flash au chargement, orchestré par `next-themes` et des variables CSS injectées dans Tailwind 4.
 
 ---
 
-## 🏗️ Stack Technique
+## ✨ Features UX/UI Avancées
 
-```
-src/
-├── app/
-│   ├── globals.css          Variables CSS + dark theme + effets custom
-│   ├── layout.tsx           SEO metadata, Geist font, root layout
-│   └── page.tsx             Orchestrateur single-page
-│
-├── components/
-│   ├── 3d/
-│   │   └── WoodScene.tsx        Scène Three.js (R3F) — dalle bois, éclairage studio, parallax
-│   ├── common/
-│   │   ├── AnimatedSection.tsx  Wrapper Framer Motion scroll-triggered
-│   │   ├── GlowButton.tsx       CTA avec amber glow blur
-│   │   ├── InteractiveGrid.tsx  Effet lumière souris via masque radial CSS
-│   │   ├── SectionLabel.tsx     Badge section avec point pulsant
-│   │   └── WorkflowInfographic.tsx  4 étapes animées avec lignes tracées
-│   ├── layout/
-│   │   ├── Navbar.tsx       Navigation glassmorphism sticky
-│   │   └── Footer.tsx       Footer minimaliste
-│   └── sections/
-│       ├── HeroSection.tsx      Layout 2 colonnes, scène 3D, stats
-│       ├── PortfolioSection.tsx Bento Grid + système de modales
-│       ├── ServicesSection.tsx  3 cartes B2B avec checklist
-│       └── ContactSection.tsx   Formulaire RHF + zod
-│
-├── data/
-│   └── portfolio.ts         Source de vérité des données portfolio (TypeScript)
-│
-└── lib/
-    └── utils.ts             Helper cn() de shadcn
+* **Hero 3D :** Dalle en bois vernie (Three.js / R3F), rotation libre via `OrbitControls`, orbes ambrés et léger flottement — chargé en `dynamic import` sans SSR.
+* **Grille interactive :** Effet de lumière ambre sur les carreaux au passage de la souris via masque radial CSS pur.
+* **Portfolio Bento Grid :** Grille asymétrique 12 colonnes avec modales immersives (image héro, fiche technique, description longue).
+* **Workflow infographique :** Quatre étapes du processus artisanal, lignes de connexion tracées au scroll.
+* **Formulaire de contact B2B :** Champs underline, validation Zod, états loading et succès animés.
+* **Navigation & thème :** Navbar glassmorphism sticky, bascule clair/sombre/système, footer minimaliste.
+
+---
+
+## 🧩 Sous le Capot : Code Spotlights
+
+Ce projet respecte la séparation des responsabilités apportée par React App Router : une page orchestratrice, des sections dédiées, des composants communs réutilisables et une source de vérité de données centralisée.
+
+### 1. Theming Réactif & Sémantique avec Tailwind 4
+
+Plutôt que d'hardcoder des nuances (`bg-zinc-900`), le design system complet est orchestré à partir de jetons CSS, permettant une transition douce via `ThemeProvider` et `next-themes`.
+
+```css
+/* src/app/globals.css */
+:root {
+  --background: oklch(0.98 0.01 80); /* Papier bois chaud */
+  --foreground: oklch(0.25 0.01 80);
+  --primary: oklch(0.65 0.15 60);    /* Accent ambre */
+  --surface: #ffffff;
+}
+.dark {
+  --background: oklch(0.02 0 0);     /* Nuit d'atelier */
+  --foreground: oklch(0.97 0 0);
+  --surface: #0e0e0e;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+}
 ```
 
-### Dépendances principales
+### 2. Source de Vérité Portfolio Typée
 
-| Package | Version | Usage |
-|---|---|---|
-| `next` | 16.x | Framework, App Router, SSG |
-| `@react-three/fiber` | 9.x | Rendu React wrapper pour Three.js |
-| `@react-three/drei` | 10.x | Helpers 3D (Float, RoundedBox, Environment) |
-| `three` | 0.175+ | Moteur 3D WebGL |
-| `framer-motion` | 11.x | Animations scroll, layout morphing, modales |
-| `react-hook-form` | 7.x | Gestion du formulaire de contact |
-| `zod` | 3.x | Validation de schéma du formulaire |
-| `lucide-react` | 0.475+ | Icônes SVG optimisées |
-| `tailwindcss` | 4.x | Styling utility-first |
-| `shadcn/ui` (Nova) | — | Composants UI (Geist + Radix) |
+Les réalisations (images, spans Bento, processus, specs) vivent dans un fichier TypeScript unique — facile à brancher sur un CMS ou une API plus tard.
+
+```typescript
+// src/data/portfolio.ts
+export type PortfolioItem = {
+  id: number;
+  title: string;
+  client: string;
+  material: string;
+  image: string;
+  colSpan: string;
+  rowSpan: string;
+  process: ProcessStep[];
+  specs: { label: string; value: string }[];
+};
+
+export const portfolioItems: PortfolioItem[] = [
+  {
+    id: 1,
+    title: "Bureau Directorial Haussmann",
+    client: "Cabinet d'avocats Lefèvre & Associés",
+    material: "Noyer Américain",
+    image: "/portfolio-desk.png",
+    colSpan: "lg:col-span-8",
+    // ...
+  },
+];
+```
+
+### 3. WebGL SSR-Safe & Rotation 3D
+
+La scène Three.js est isolée côté client ; l'utilisateur peut faire pivoter la dalle sans rechargement de page.
+
+```tsx
+// src/components/sections/HeroSection.tsx
+const WoodScene = dynamic(
+  () => import("@/components/3d/WoodScene").then((m) => m.WoodScene),
+  { ssr: false, loading: () => <Spinner /> }
+);
+
+// src/components/3d/WoodScene.tsx
+<OrbitControls makeDefault enableZoom={false} enablePan={false} />
+```
 
 ---
 
-## ⚡ Performances & Optimisations
+## 🚀 Mise en Route
 
-### Rendu 3D
-- **Dynamic Import SSR-safe** : `next/dynamic` avec `ssr: false` évite toute tentative de rendu Three.js côté serveur.
-- **DPR adaptatif** : `dpr={[1, 2]}` sur le Canvas — la scène s'adapte automatiquement à la densité d'écran (Retina vs standard).
-- **`powerPreference: "high-performance"`** : indique au GPU qu'il peut utiliser le chip dédié si disponible.
-- **Suspense + fallback** : un spinner amber s'affiche le temps que le contexte WebGL s'initialise.
-- **Masque radial seamless** : la fondu des bords 3D → fond site est réalisé en CSS pur (radial-gradient mask), sans pixel shader coûteux.
+Prêt à l'essayer ? Le projet est architecturé de manière modulaire, idéal pour servir de fondation à une vitrine artisanale premium.
 
-### Animations
-- **`useInView` Framer Motion** : les animations de scroll sont déclenchées uniquement quand l'élément entre dans le viewport (`once: true`), sans listener scroll permanent.
-- **`will-change` implicite** : Framer Motion définit automatiquement les propriétés `will-change` sur les éléments animés.
+### 1. Cloner ou télécharger le repo
 
-### Images
-- **`next/image`** : lazy loading natif, formats automatiques, `sizes` prop optimisée par section.
+Téléchargez l'archive ou clonez les fichiers.
 
-### Génération statique
-- La page principale est **entièrement statique** (`○ Static`) — aucun serveur requis pour le serving.
-
----
-
-## 🚀 Guide d'installation
-
-### Prérequis
-
-- Node.js ≥ 18.x
-- npm ≥ 9.x
-
-### Installation
+### 2. Installation des dépendances
 
 ```bash
-# 1. Cloner le dépôt
-git clone https://github.com/your-username/atelier-moreau.git
-cd atelier-moreau
-
-# 2. Installer les dépendances
 npm install
+# ou
+yarn install
+```
 
-# 3. Lancer le serveur de développement
+### 3. Environnement de Développement
+
+```bash
 npm run dev
 ```
 
-Le site est accessible sur **[http://localhost:3000](http://localhost:3000)**.
+L'application tourne sur [http://localhost:3000](http://localhost:3000).
 
-### Build de production
+### 4. Build de production (optionnel)
 
 ```bash
 npm run build
@@ -141,42 +150,7 @@ npm run start
 
 ---
 
-## 🎨 Système de Design
-
-### Palette de couleurs
-
-| Token | Valeur | Usage |
-|---|---|---|
-| `background` | `#050505` | Fond principal |
-| `surface` | `#0e0e0e` | Cartes et surfaces élevées |
-| `amber-glow` | `#d97706` | Accent principal, CTAs, icônes |
-| `amber-light` | `#f59e0b` | Hover, highlights |
-| `foreground` | `#fafafa` | Texte principal |
-| `muted` | `#71717a` | Texte secondaire (zinc-500) |
-| `border-subtle` | `rgba(255,255,255,0.06)` | Bordures de cartes |
-
-### Typographie
-
-- **Geist Sans** — police principale, tous les niveaux de titre et de corps
-- **Geist Mono** — disponible pour les codes et données techniques
-
-### Effets CSS custom
-
-- `.bg-grid` — grille SVG fine répétée à 64px
-- `.glass-nav` — glassmorphism avec `backdrop-filter: blur(20px)`
-- `.glow-amber` — `box-shadow` amber diffus pour les CTAs primaires
-- `.portfolio-card` — transition scale + border-color avec cubic-bezier premium
-- `.input-underline` — inputs avec uniquement une border-bottom, focus amber
-
----
-
-## 📄 Licence
-
-Ce projet est un **prototype de démonstration** — libre d'utilisation pour l'apprentissage et l'inspiration.
-
----
-
 <div align="center">
-  <p>Fait avec soin, bois & passion — Normandie 🌲</p>
-  <p><sub>Construit avec Next.js · Tailwind CSS · Three.js · Framer Motion</sub></p>
+  <p><i>Conçu pour démontrer que l'artisanat du bois mérite une architecture logicielle premium.</i></p>
+  <p><sub>Atelier Moreau · Normandie 🌲 — Next.js · Tailwind CSS · Three.js · Framer Motion</sub></p>
 </div>
